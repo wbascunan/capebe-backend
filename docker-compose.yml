@@ -2,17 +2,40 @@ services:
   postgres-pasajeros:
     image: postgres:17
     container_name: capebe-postgres-pasajeros
-
     environment:
       POSTGRES_DB: capebe_pasajeros
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${DB_PASSWORD}
-
     ports:
       - "127.0.0.1:5433:5432"
-
     volumes:
       - capebe_pasajeros_data:/var/lib/postgresql/data
 
+  postgres-vuelos:
+    image: postgres:17
+    container_name: capebe-postgres-vuelos
+    environment:
+      POSTGRES_DB: capebe_vuelos
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - capebe_vuelos_data:/var/lib/postgresql/data
+
+  postgres-asignaciones:
+    image: postgres:17
+    container_name: capebe-postgres-asignaciones
+    environment:
+      POSTGRES_DB: capebe_asignaciones
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - capebe_asignaciones_data:/var/lib/postgresql/data
+
 volumes:
   capebe_pasajeros_data:
+  capebe_vuelos_data:
+  capebe_asignaciones_data:
