@@ -12,4 +12,10 @@ public interface PasajeroService {
     Optional<Pasajero> obtenerPorId(Long id);
 
     Pasajero crear(Pasajero pasajero);
+
+    // Actualiza los datos del pasajero. Vacio si no existe.
+    Optional<Pasajero> actualizar(Long id, Pasajero datos);
+
+    // Elimina el pasajero. false si no existe.
+    boolean eliminar(Long id);
 }

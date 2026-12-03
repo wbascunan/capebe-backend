@@ -12,4 +12,7 @@ public interface AsignacionService {
     Optional<Asignacion> obtenerPorId(Long id);
 
     Asignacion crear(Asignacion asignacion);
+
+    // Borra las asignaciones de un pasajero. Devuelve cuantas borro.
+    int eliminarPorPasajero(Long pasajeroId);
 }

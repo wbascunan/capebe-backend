@@ -55,4 +55,12 @@ public class AsignacionServiceImpl implements AsignacionService {
         // Guardar si pasa las validaciones.
         return repo.save(asignacion);
     }
+
+    @Override
+    public int eliminarPorPasajero(Long pasajeroId) {
+
+        List<Asignacion> lista = repo.findByPasajeroId(pasajeroId);
+        repo.deleteAll(lista);
+        return lista.size();
+    }
 }
